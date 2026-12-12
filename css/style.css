@@ -1,0 +1,747 @@
+/* 色の決まり */
+:root {
+  --green: #2f6b3c;
+  --dark: #26302a;
+  --cell: #eceee8;
+  --photo: #f0f0ec;
+  --text: #222;
+  --sub: #666;
+  --line: #ddd;
+  --border: #aaa;
+  --brown: #a36a00;
+}
+
+/* 全体 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 480px;
+  padding-bottom: 72px; /* 下のタブに隠れないように */
+  font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+p,
+h1,
+h2,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* 画面の切り替え（active が付いた画面だけ見せる） */
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ホームのタイトルと検索欄 */
+.home-header {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+}
+
+.logo {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  text-align: center;
+  font-size: 16px;
+  color: #fff;
+  background: var(--green);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 16px; /* 16px 未満だと iPhone で拡大される */
+}
+
+/* 画面2〜5の上の見出し（戻るボタンつき） */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.back {
+  width: 44px; /* 押しやすい大きさ（44px 以上） */
+  height: 44px;
+  border: none;
+  font-size: 18px;
+  color: var(--text);
+  background: none;
+  cursor: pointer;
+}
+
+.page-title {
+  font-size: 18px;
+}
+
+/* 見出しの行 */
+.block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 20px 16px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.block-head h2 {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+/* リストの1行 */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+/* 番号つきの行は上でそろえる */
+.row-top {
+  align-items: flex-start;
+}
+
+.photo {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--sub);
+  background: var(--cell);
+}
+
+.row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-title {
+  font-weight: bold;
+}
+
+.row-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+/* 一覧の写真 */
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 一覧の小さい旬の帯（calendar.js で描く。canvas は2倍の 264×28 で描く） */
+.season-bar {
+  flex-shrink: 0;
+  width: 132px;
+  height: 14px;
+}
+
+/* 幅 380px 以下のスマホでは帯を短くして、野菜の名前の欄を広げる（縦横の比は保つ） */
+@media (max-width: 380px) {
+  .season-bar {
+    width: 100px;
+    height: auto;
+  }
+}
+
+.arrow {
+  color: #999;
+  font-size: 12px;
+}
+
+.distance {
+  flex-shrink: 0;
+  font-weight: bold;
+}
+
+/* 営業の状態 */
+.status {
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.status.open {
+  color: var(--green);
+}
+
+.status.check {
+  color: var(--brown);
+}
+
+/* 営業時間外・定休日は灰色 */
+.status.closed,
+.status.holiday {
+  color: var(--sub);
+}
+
+/* 「すべて見る」ボタン */
+.more {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text);
+  background: #fff;
+  cursor: pointer;
+}
+
+/* 画面2：現在地と時刻の行 */
+.info-line {
+  padding: 12px 16px 8px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+/* 画面2：現在地が取れなかったときのお知らせ（show が付いたときだけ見せる） */
+.pos-message {
+  display: none;
+  padding: 0 16px 8px;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--brown);
+}
+
+.pos-message.show {
+  display: block;
+}
+
+/* 画面2：一覧に店が無いときの文 */
+.empty-note {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--sub);
+}
+
+/* 画面2：すべて／直売所／スーパー */
+.segment {
+  display: flex;
+  margin: 0 16px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.segment-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 0;
+  border: none;
+  border-left: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+  cursor: pointer;
+}
+
+.segment-btn:first-child {
+  border-left: none;
+}
+
+.segment-btn.selected {
+  font-weight: bold;
+  color: #fff;
+  background: var(--dark);
+}
+
+/* 画面2：お気に入りだけ表示の切り替え（選ぶと濃い色） */
+.fav-toggle {
+  display: block;
+  width: calc(100% - 32px);
+  min-height: 44px;
+  margin: 0 16px 10px;
+  padding: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+  cursor: pointer;
+}
+
+.fav-toggle.selected {
+  font-weight: bold;
+  color: #fff;
+  background: var(--dark);
+}
+
+/* 店の紹介：お気に入りに入っているときのボタン */
+.btn.fav-on {
+  border-color: var(--green);
+  font-weight: bold;
+  color: var(--green);
+}
+
+/* 画面2：地図の場所 */
+.map {
+  height: 240px;
+  background: var(--cell);
+}
+
+/* 地図のポップアップ */
+.popup-name {
+  padding-right: 36px; /* 右上の閉じるボタンと重ならないように */
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Mapbox のポップアップの閉じるボタン（×）を押しやすい大きさにする */
+.mapboxgl-popup-close-button {
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+}
+
+.popup-status {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.popup-btn {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #fff;
+  background: var(--green);
+  cursor: pointer;
+}
+
+/* 画面2：リストの番号 */
+.num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  line-height: 22px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  border: 1px solid var(--text);
+}
+
+/* 画面3・4：大きい写真の場所 */
+.photo-large {
+  height: 200px;
+  line-height: 200px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--sub);
+  background: var(--photo);
+}
+
+/* 画面3・4：名前の部分 */
+.detail-head {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-head-plain {
+  border-bottom: none;
+}
+
+.detail-name {
+  font-size: 20px;
+}
+
+.detail-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+/* 画面3：店の情報の表 */
+.info-row {
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-row dt {
+  flex-shrink: 0;
+  width: 60px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.info-row dd {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-line; /* データの改行（例「上り44\n下り40」）をそのまま出す */
+  overflow-wrap: anywhere; /* 長い住所でもはみ出さない */
+}
+
+/* 「営業時間を確認してください」の行 */
+.hours-check {
+  font-weight: bold;
+  color: var(--brown);
+}
+
+/* 店の写真 */
+.photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tel {
+  /* 行の高さは変えずに、押せる範囲だけ上下に広げて 44px にする */
+  display: inline-block;
+  padding: 10px 0;
+  margin: -10px 0;
+  font-weight: bold;
+  color: var(--green);
+  text-decoration: none;
+}
+
+/* 画面3・4：文章のまとまり */
+.text-block {
+  padding: 16px 16px 0;
+}
+
+.text-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.text-head {
+  font-size: 16px;
+}
+
+.text-body {
+  margin-top: 8px;
+  line-height: 1.7;
+}
+
+.small-note {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+/* 画面4：大きい旬の帯（あとで Canvas に描く。今は場所だけ） */
+.season-large {
+  display: block;
+  width: 100%;
+  height: auto; /* canvas の縦横の比を保つ */
+  margin-top: 10px;
+}
+
+/* 画面4：出典 */
+.source-block {
+  padding: 8px 16px 16px;
+}
+
+.source-list li {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--sub);
+  overflow-wrap: anywhere; /* 長い URL でもはみ出さない */
+}
+
+/* ボタン（角は少しだけ丸く。影は付けない） */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+  cursor: pointer;
+}
+
+.btn-main {
+  border-color: var(--green);
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  background: var(--green);
+}
+
+/* 画面3：下のボタンのまとまり */
+.actions {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+}
+
+/* 横に並ぶボタン（隠したボタンの分は残りが広がる） */
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-row .btn {
+  flex: 1;
+  width: auto;
+}
+
+/* 画面5：入力フォーム */
+.form {
+  padding: 8px 16px 16px;
+}
+
+.field {
+  display: block;
+  margin-top: 12px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.field select,
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 16px; /* 16px 未満だと iPhone で拡大される */
+  color: var(--text);
+  background: #fff;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+/* 画面5：評価の星 */
+.stars {
+  display: flex;
+  gap: 4px;
+}
+
+.star {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  font-size: 30px;
+  line-height: 1;
+  color: #ccc;
+  background: none;
+  cursor: pointer;
+}
+
+.star.on {
+  color: var(--green);
+}
+
+.form-buttons {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* 画面5：写真を選ぶ input は隠して、包んでいる label をボタンに見せる */
+.file-input {
+  display: none;
+}
+
+/* 画面5：選んだ写真 */
+.memo-preview {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.memo-preview img {
+  display: block;
+  width: 120px;
+  height: auto;
+}
+
+/* 文字だけのボタン（写真をやめる・消す） */
+.text-btn {
+  min-height: 44px;
+  padding: 4px 0;
+  border: none;
+  font-size: 13px;
+  color: var(--sub);
+  text-decoration: underline;
+  background: none;
+  cursor: pointer;
+}
+
+/* 保存した・保存できなかったのお知らせ */
+.memo-message {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--green);
+}
+
+.memo-message.error {
+  color: var(--brown);
+}
+
+/* 画面5：これまでのメモ（右に星と消すボタン） */
+.memo-row {
+  cursor: default;
+}
+
+.memo-right {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.memo-stars {
+  font-size: 13px;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.memo-comment {
+  white-space: pre-line; /* 感想の改行をそのまま出す */
+  overflow-wrap: anywhere;
+}
+
+/* 押すと「本当に消す」になる。もう一度押すと消える */
+.text-btn.confirm {
+  font-weight: bold;
+  color: var(--brown);
+}
+
+/* 読み込み失敗のお知らせ（show が付いたときだけ見せる） */
+.load-error {
+  display: none;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--brown);
+}
+
+.load-error.show {
+  display: block;
+}
+
+/* 出典 */
+.credit {
+  padding: 16px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+/* 下のタブ */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  max-width: 480px;
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.tab {
+  flex: 1;
+  padding: 14px 0;
+  border: none;
+  border-top: 3px solid transparent;
+  font-size: 13px;
+  color: var(--sub);
+  background: none;
+  cursor: pointer;
+}
+
+/* 選ばれているタブ */
+.tab.active {
+  border-top-color: var(--green);
+  font-weight: bold;
+  color: var(--text);
+}
+
+/* 隠す（データが無い部分やボタン）。最後に書いて他より優先させる */
+.is-hidden {
+  display: none;
+}

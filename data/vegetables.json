@@ -1,0 +1,380 @@
+{
+ "vegetables": [
+  {
+   "id": "kiwi",
+   "name": "キウイフルーツ",
+   "kana": "きういふるーつ",
+   "category": "野々市の名産",
+   "season": [
+    11,
+    12
+   ],
+   "seasonText": "出荷は11月下旬から（JAののいち）",
+   "description": "JAののいちが出荷している野々市の特産品。野々市産のキウイを使ったワインなどの加工品も作られている。",
+   "howToEat": "そのまま食べる。かたいときは常温に置いて追熟させる",
+   "area": "野々市市",
+   "photo": "",
+   "source": [
+    "石川県「JAののいち」紹介資料 https://www.pref.ishikawa.lg.jp/nousei/brand/tisantisyou/documents/f-1.pdf",
+    "北陸農政局 野々市市農業活性化協議会 産地交付金の活用方法 https://www.maff.go.jp/hokuriku/seisan/attach/pdf/bizyon-177.pdf"
+   ]
+  },
+  {
+   "id": "yacon",
+   "name": "ヤーコン",
+   "kana": "やーこん",
+   "category": "野々市の名産",
+   "season": [
+    11
+   ],
+   "seasonText": "出荷は11月上旬から（JAののいち）",
+   "description": "見た目はさつまいもに似ているが、シャキシャキした歯ごたえで、生でも食べられる。JAののいちが出荷している。",
+   "howToEat": "サラダ、きんぴら、炒め物",
+   "area": "野々市市",
+   "photo": "",
+   "source": [
+    "石川県「JAののいち」紹介資料 https://www.pref.ishikawa.lg.jp/nousei/brand/tisantisyou/documents/f-1.pdf",
+    "北陸農政局 野々市市農業活性化協議会 産地交付金の活用方法 https://www.maff.go.jp/hokuriku/seisan/attach/pdf/bizyon-177.pdf"
+   ]
+  },
+  {
+   "id": "satsumaimo",
+   "name": "さつまいも（五郎島金時）",
+   "kana": "さつまいも ごろうじまきんとき",
+   "category": "加賀野菜",
+   "season": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "seasonText": "8月中旬〜翌6月",
+   "description": "金沢北部の砂丘地で作られる。皮は紅色で、ほくほくとして甘みが強い。",
+   "howToEat": "天ぷら、大学ポテト、めった汁",
+   "area": "金沢市 粟崎・大野・大徳",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "seri",
+   "name": "金沢せり",
+   "kana": "かなざわせり",
+   "category": "加賀野菜",
+   "season": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "seasonText": "10月中旬〜翌4月下旬",
+   "description": "茎が細く、香りが良い。浅野川の水を使って育てられ、お正月の雑煮にも使われる。",
+   "howToEat": "すまし汁、雑煮、鍋、和え物",
+   "area": "金沢市 諸江",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "kinjiso",
+   "name": "金時草",
+   "kana": "きんじそう",
+   "category": "加賀野菜",
+   "season": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "seasonText": "6月下旬〜11月中旬",
+   "description": "葉の裏が赤紫色の葉物野菜。ゆでるとぬめりが出て、酢を使うと色がより鮮やかになる。",
+   "howToEat": "酢の物、かき揚げ、おひたし",
+   "area": "金沢市 花園",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "gensuke",
+   "name": "源助だいこん",
+   "kana": "げんすけだいこん",
+   "category": "加賀野菜",
+   "season": [
+    10,
+    11,
+    12
+   ],
+   "seasonText": "10月下旬〜12月上旬",
+   "description": "太くて短いだいこん。やわらかいのに煮くずれしにくく、煮物に向いている。",
+   "howToEat": "おでん、ふろふきだいこん、漬物",
+   "area": "金沢市 安原",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "renkon",
+   "name": "加賀れんこん",
+   "kana": "かがれんこん",
+   "category": "加賀野菜",
+   "season": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "seasonText": "8月下旬〜翌5月下旬",
+   "description": "でんぷんが多く、すりおろすともっちりとした粘りが出る。",
+   "howToEat": "はす蒸し、だんご汁、酢れんこん",
+   "area": "金沢市 小坂・河北潟干拓地など",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "futokyuri",
+   "name": "加賀太きゅうり",
+   "kana": "かがふときゅうり",
+   "category": "加賀野菜",
+   "season": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "seasonText": "4月上旬〜11月下旬",
+   "description": "ふつうのきゅうりの何倍も太い。やわらかく、加熱しても形がくずれにくい。",
+   "howToEat": "あんかけ、酢の物、サラダ",
+   "area": "金沢市 打木町",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "tsurumame",
+   "name": "加賀つるまめ",
+   "kana": "かがつるまめ",
+   "category": "加賀野菜",
+   "season": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "seasonText": "6月上旬〜10月下旬",
+   "description": "香りのよいさやを食べる豆。豆が大きくなる前に収穫する。",
+   "howToEat": "なすとの煮物、ごまあえ",
+   "area": "金沢市 花園",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "negi",
+   "name": "金沢一本太ねぎ",
+   "kana": "かなざわいっぽんぶとねぎ",
+   "category": "加賀野菜",
+   "season": [
+    11,
+    12,
+    1
+   ],
+   "seasonText": "11月〜翌1月",
+   "description": "白い部分が太くて長く、やわらかくて甘い。煮ても形がくずれにくい。",
+   "howToEat": "すき焼き、鍋、おでん、焼きねぎ",
+   "area": "金沢市 金城・富樫",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "takenoko",
+   "name": "たけのこ",
+   "kana": "たけのこ",
+   "category": "加賀野菜",
+   "season": [
+    4,
+    5
+   ],
+   "seasonText": "4月下旬〜5月中旬",
+   "description": "やわらかく、えぐみが少ないのが特徴。",
+   "howToEat": "たけのこご飯、煮物、天ぷら",
+   "area": "金沢市 額・富樫・内川",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "hetamurasaki",
+   "name": "ヘタ紫なす",
+   "kana": "へたむらさきなす",
+   "category": "加賀野菜",
+   "season": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "seasonText": "6月上旬〜10月下旬",
+   "description": "ヘタまで紫色の小さななす。皮がうすく、やわらかくて甘い。",
+   "howToEat": "一夜漬け、煮物、オランダ煮",
+   "area": "金沢市 崎浦",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "kabocha",
+   "name": "打木赤皮甘栗かぼちゃ",
+   "kana": "うつぎあかがわあまぐりかぼちゃ",
+   "category": "加賀野菜",
+   "season": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "seasonText": "5月〜8月",
+   "description": "皮があざやかな赤橙色のかぼちゃ。しっとりとして甘い。",
+   "howToEat": "煮物、ポタージュ、かぼちゃプリン",
+   "area": "金沢市 打木",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "karashina",
+   "name": "二塚からしな",
+   "kana": "ふたつかからしな",
+   "category": "加賀野菜",
+   "season": [
+    2,
+    3
+   ],
+   "seasonText": "2月上旬〜3月下旬",
+   "description": "わさびのようなツンとした辛みと香りがある葉物野菜。",
+   "howToEat": "おひたし、漬物",
+   "area": "金沢市 二塚",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "akazuiki",
+   "name": "赤ずいき",
+   "kana": "あかずいき",
+   "category": "加賀野菜",
+   "season": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "seasonText": "7月上旬〜翌3月下旬",
+   "description": "さといもの茎。シャキシャキした食感で、酢を使うと赤色がきれいに出る。",
+   "howToEat": "酢の物、煮物、干しずいき",
+   "area": "金沢市 花園・三馬",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "kuwai",
+   "name": "くわい",
+   "kana": "くわい",
+   "category": "加賀野菜",
+   "season": [
+    11,
+    12
+   ],
+   "seasonText": "11月下旬〜12月下旬",
+   "description": "芽が出ることから縁起物とされ、お正月のおせち料理に使われる。",
+   "howToEat": "煮物、から揚げ、チップス",
+   "area": "金沢市 小坂・御所",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  },
+  {
+   "id": "shungiku",
+   "name": "金沢春菊",
+   "kana": "かなざわしゅんぎく",
+   "category": "加賀野菜",
+   "season": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "seasonText": "10月下旬〜翌4月下旬",
+   "description": "葉が厚くてやわらかく、春菊特有のくせが少ない。生でも食べられる。",
+   "howToEat": "鍋、おひたし、サラダ",
+   "area": "金沢市 三馬",
+   "photo": "",
+   "source": [
+    "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
+    "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
+   ]
+  }
+ ]
+}
