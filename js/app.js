@@ -526,12 +526,15 @@ const showHomeVegList = () => {
     // 今の月が season に入っている野菜
     list = vegetables.filter((veg) => veg.season.includes(month));
     title.textContent = `${month}月が旬の野菜`;
-    if (list.length > HOME_VEG_COUNT && !showAllSeasonVeg) {
+    if (list.length <= HOME_VEG_COUNT) {
+      more.classList.add("is-hidden"); // 4品目以下なら切り替えはいらない
+    } else if (showAllSeasonVeg) {
+      more.textContent = `${HOME_VEG_COUNT}品目だけの表示に戻す`;
+      more.classList.remove("is-hidden");
+    } else {
       more.textContent = `${month}月が旬の野菜をすべて見る（${list.length}品目）`;
       more.classList.remove("is-hidden");
       list = list.slice(0, HOME_VEG_COUNT);
-    } else {
-      more.classList.add("is-hidden");
     }
   } else {
     // name か kana に入力した文字が入っている野菜
@@ -555,9 +558,9 @@ document.getElementById("search-input").addEventListener("input", () => {
   showHomeVegList();
 });
 
-// 「すべて見る」
+// 「すべて見る」と「戻す」：押すたびに切り替える
 document.getElementById("veg-more").addEventListener("click", () => {
-  showAllSeasonVeg = true;
+  showAllSeasonVeg = !showAllSeasonVeg;
   showHomeVegList();
 });
 
