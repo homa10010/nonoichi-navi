@@ -13,7 +13,9 @@
    "description": "JAののいちが出荷している野々市の特産品。野々市産のキウイを使ったワインなどの加工品も作られている。",
    "howToEat": "そのまま食べる。かたいときは常温に置いて追熟させる",
    "area": "野々市市",
-   "photo": "",
+   "photo": "img/01_キウイフルーツ.jpg",
+   "photoCredit": "Photo by Luc Viatour, CC BY-SA 2.5（Wikimedia Commons）",
+   "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/deed.ja",
    "source": [
     "石川県「JAののいち」紹介資料 https://www.pref.ishikawa.lg.jp/nousei/brand/tisantisyou/documents/f-1.pdf",
     "北陸農政局 野々市市農業活性化協議会 産地交付金の活用方法 https://www.maff.go.jp/hokuriku/seisan/attach/pdf/bizyon-177.pdf"
@@ -31,7 +33,9 @@
    "description": "見た目はさつまいもに似ているが、シャキシャキした歯ごたえで、生でも食べられる。JAののいちが出荷している。",
    "howToEat": "サラダ、きんぴら、炒め物",
    "area": "野々市市",
-   "photo": "",
+   "photo": "img/02_ヤーコン.jpg",
+   "photoCredit": "Photo by NusHub, CC BY-SA 3.0（Wikimedia Commons）",
+   "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.ja",
    "source": [
     "石川県「JAののいち」紹介資料 https://www.pref.ishikawa.lg.jp/nousei/brand/tisantisyou/documents/f-1.pdf",
     "北陸農政局 野々市市農業活性化協議会 産地交付金の活用方法 https://www.maff.go.jp/hokuriku/seisan/attach/pdf/bizyon-177.pdf"
@@ -59,7 +63,7 @@
    "description": "金沢北部の砂丘地で作られる。皮は紅色で、ほくほくとして甘みが強い。",
    "howToEat": "天ぷら、大学ポテト、めった汁",
    "area": "金沢市 粟崎・大野・大徳",
-   "photo": "",
+   "photo": "img/03_さつまいも（五郎島金時）.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -83,7 +87,7 @@
    "description": "茎が細く、香りが良い。浅野川の水を使って育てられ、お正月の雑煮にも使われる。",
    "howToEat": "すまし汁、雑煮、鍋、和え物",
    "area": "金沢市 諸江",
-   "photo": "",
+   "photo": "img/04_金沢せり.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -106,7 +110,7 @@
    "description": "葉の裏が赤紫色の葉物野菜。ゆでるとぬめりが出て、酢を使うと色がより鮮やかになる。",
    "howToEat": "酢の物、かき揚げ、おひたし",
    "area": "金沢市 花園",
-   "photo": "",
+   "photo": "img/05_金時草.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -126,7 +130,7 @@
    "description": "太くて短いだいこん。やわらかいのに煮くずれしにくく、煮物に向いている。",
    "howToEat": "おでん、ふろふきだいこん、漬物",
    "area": "金沢市 安原",
-   "photo": "",
+   "photo": "img/06_源助だいこん.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -153,7 +157,7 @@
    "description": "でんぷんが多く、すりおろすともっちりとした粘りが出る。",
    "howToEat": "はす蒸し、だんご汁、酢れんこん",
    "area": "金沢市 小坂・河北潟干拓地など",
-   "photo": "",
+   "photo": "img/07_加賀れんこん.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -178,7 +182,7 @@
    "description": "ふつうのきゅうりの何倍も太い。やわらかく、加熱しても形がくずれにくい。",
    "howToEat": "あんかけ、酢の物、サラダ",
    "area": "金沢市 打木町",
-   "photo": "",
+   "photo": "img/08_加賀太きゅうり.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -200,7 +204,7 @@
    "description": "香りのよいさやを食べる豆。豆が大きくなる前に収穫する。",
    "howToEat": "なすとの煮物、ごまあえ",
    "area": "金沢市 花園",
-   "photo": "",
+   "photo": "img/09_加賀つるまめ.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -220,7 +224,7 @@
    "description": "白い部分が太くて長く、やわらかくて甘い。煮ても形がくずれにくい。",
    "howToEat": "すき焼き、鍋、おでん、焼きねぎ",
    "area": "金沢市 金城・富樫",
-   "photo": "",
+   "photo": "img/10_金沢一本太ねぎ.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -239,7 +243,7 @@
    "description": "やわらかく、えぐみが少ないのが特徴。",
    "howToEat": "たけのこご飯、煮物、天ぷら",
    "area": "金沢市 額・富樫・内川",
-   "photo": "",
+   "photo": "img/11_たけのこ.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -261,7 +265,7 @@
    "description": "ヘタまで紫色の小さななす。皮がうすく、やわらかくて甘い。",
    "howToEat": "一夜漬け、煮物、オランダ煮",
    "area": "金沢市 崎浦",
-   "photo": "",
+   "photo": "img/12_ヘタ紫なす.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -282,7 +286,7 @@
    "description": "皮があざやかな赤橙色のかぼちゃ。しっとりとして甘い。",
    "howToEat": "煮物、ポタージュ、かぼちゃプリン",
    "area": "金沢市 打木",
-   "photo": "",
+   "photo": "img/13_打木赤皮甘栗かぼちゃ.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -301,7 +305,7 @@
    "description": "わさびのようなツンとした辛みと香りがある葉物野菜。",
    "howToEat": "おひたし、漬物",
    "area": "金沢市 二塚",
-   "photo": "",
+   "photo": "img/14_二塚からしな.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -327,7 +331,7 @@
    "description": "さといもの茎。シャキシャキした食感で、酢を使うと赤色がきれいに出る。",
    "howToEat": "酢の物、煮物、干しずいき",
    "area": "金沢市 花園・三馬",
-   "photo": "",
+   "photo": "img/15_赤ずいき.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -346,7 +350,7 @@
    "description": "芽が出ることから縁起物とされ、お正月のおせち料理に使われる。",
    "howToEat": "煮物、から揚げ、チップス",
    "area": "金沢市 小坂・御所",
-   "photo": "",
+   "photo": "img/16_くわい.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"
@@ -370,7 +374,7 @@
    "description": "葉が厚くてやわらかく、春菊特有のくせが少ない。生でも食べられる。",
    "howToEat": "鍋、おひたし、サラダ",
    "area": "金沢市 三馬",
-   "photo": "",
+   "photo": "img/17_金沢春菊.jpg",
    "source": [
     "北陸農政局「石川県 金沢市（加賀野菜）」 https://www.maff.go.jp/hokuriku/seisan/engei/pdf/i_kanazawa.pdf",
     "金沢市「みんなで学ぼう 加賀野菜」 https://www4.city.kanazawa.lg.jp/material/files/group/33/kagayasai_2026.pdf"

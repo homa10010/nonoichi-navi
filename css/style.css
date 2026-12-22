@@ -3,7 +3,6 @@
   --green: #2f6b3c;
   --dark: #26302a;
   --cell: #eceee8;
-  --photo: #f0f0ec;
   --text: #222;
   --sub: #666;
   --line: #ddd;
@@ -40,9 +39,7 @@ ul {
 }
 
 button,
-input,
-select,
-textarea {
+input {
   font-family: inherit;
 }
 
@@ -97,7 +94,7 @@ textarea {
   font-size: 16px; /* 16px 未満だと iPhone で拡大される */
 }
 
-/* 画面2〜5の上の見出し（戻るボタンつき） */
+/* 画面2〜4の上の見出し（戻るボタンつき） */
 .page-header {
   display: flex;
   align-items: center;
@@ -118,6 +115,15 @@ textarea {
 
 .page-title {
   font-size: 18px;
+}
+
+/* お知らせ（文字が無いときは何も見えない） */
+.load-error,
+.pos-message {
+  margin: 8px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--brown);
 }
 
 /* 見出しの行 */
@@ -151,20 +157,17 @@ textarea {
   cursor: pointer;
 }
 
-/* 番号つきの行は上でそろえる */
-.row-top {
-  align-items: flex-start;
-}
-
+/* 一覧の写真 */
 .photo {
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  line-height: 48px;
-  text-align: center;
-  font-size: 10px;
-  color: var(--sub);
-  background: var(--cell);
+  object-fit: cover;
+}
+
+/* 押せない行（名前だけの野菜） */
+.row-plain {
+  cursor: default;
 }
 
 .row-text {
@@ -182,14 +185,6 @@ textarea {
   color: var(--sub);
 }
 
-/* 一覧の写真 */
-.photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 /* 一覧の小さい旬の帯（calendar.js で描く。canvas は2倍の 264×28 で描く） */
 .season-bar {
   flex-shrink: 0;
@@ -205,34 +200,9 @@ textarea {
   }
 }
 
-.arrow {
-  color: #999;
-  font-size: 12px;
-}
-
 .distance {
   flex-shrink: 0;
   font-weight: bold;
-}
-
-/* 営業の状態 */
-.status {
-  margin-right: 10px;
-  font-weight: bold;
-}
-
-.status.open {
-  color: var(--green);
-}
-
-.status.check {
-  color: var(--brown);
-}
-
-/* 営業時間外・定休日は灰色 */
-.status.closed,
-.status.holiday {
-  color: var(--sub);
 }
 
 /* 「すべて見る」ボタン */
@@ -250,27 +220,7 @@ textarea {
   cursor: pointer;
 }
 
-/* 画面2：現在地と時刻の行 */
-.info-line {
-  padding: 12px 16px 8px;
-  font-size: 12px;
-  color: var(--sub);
-}
-
-/* 画面2：現在地が取れなかったときのお知らせ（show が付いたときだけ見せる） */
-.pos-message {
-  display: none;
-  padding: 0 16px 8px;
-  font-size: 12px;
-  font-weight: bold;
-  color: var(--brown);
-}
-
-.pos-message.show {
-  display: block;
-}
-
-/* 画面2：一覧に店が無いときの文 */
+/* 一覧が空のときの文 */
 .empty-note {
   padding: 16px;
   border-bottom: 1px solid var(--line);
@@ -309,34 +259,6 @@ textarea {
   background: var(--dark);
 }
 
-/* 画面2：お気に入りだけ表示の切り替え（選ぶと濃い色） */
-.fav-toggle {
-  display: block;
-  width: calc(100% - 32px);
-  min-height: 44px;
-  margin: 0 16px 10px;
-  padding: 8px 0;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-size: 14px;
-  color: var(--text);
-  background: #fff;
-  cursor: pointer;
-}
-
-.fav-toggle.selected {
-  font-weight: bold;
-  color: #fff;
-  background: var(--dark);
-}
-
-/* 店の紹介：お気に入りに入っているときのボタン */
-.btn.fav-on {
-  border-color: var(--green);
-  font-weight: bold;
-  color: var(--green);
-}
-
 /* 画面2：地図の場所 */
 .map {
   height: 240px;
@@ -355,12 +277,6 @@ textarea {
   width: 44px;
   height: 44px;
   font-size: 20px;
-}
-
-.popup-status {
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--sub);
 }
 
 .popup-btn {
@@ -390,14 +306,12 @@ textarea {
   border: 1px solid var(--text);
 }
 
-/* 画面3・4：大きい写真の場所 */
+/* 画面4：大きい写真 */
 .photo-large {
+  display: block;
+  width: 100%;
   height: 200px;
-  line-height: 200px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--sub);
-  background: var(--photo);
+  object-fit: cover;
 }
 
 /* 画面3・4：名前の部分 */
@@ -442,30 +356,6 @@ textarea {
   overflow-wrap: anywhere; /* 長い住所でもはみ出さない */
 }
 
-/* 「営業時間を確認してください」の行 */
-.hours-check {
-  font-weight: bold;
-  color: var(--brown);
-}
-
-/* 店の写真 */
-.photo-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tel {
-  /* 行の高さは変えずに、押せる範囲だけ上下に広げて 44px にする */
-  display: inline-block;
-  padding: 10px 0;
-  margin: -10px 0;
-  font-weight: bold;
-  color: var(--green);
-  text-decoration: none;
-}
-
 /* 画面3・4：文章のまとまり */
 .text-block {
   padding: 16px 16px 0;
@@ -493,7 +383,7 @@ textarea {
   color: var(--sub);
 }
 
-/* 画面4：大きい旬の帯（あとで Canvas に描く。今は場所だけ） */
+/* 画面4：大きい旬の帯（calendar.js で描く） */
 .season-large {
   display: block;
   width: 100%;
@@ -514,192 +404,27 @@ textarea {
   overflow-wrap: anywhere; /* 長い URL でもはみ出さない */
 }
 
-/* ボタン（角は少しだけ丸く。影は付けない） */
-.btn {
+/* 緑のボタン */
+.btn-main {
   display: block;
-  width: 100%;
   padding: 12px 8px;
-  border: 1px solid var(--border);
   border-radius: 4px;
   text-align: center;
   text-decoration: none;
-  font-size: 14px;
-  color: var(--text);
-  background: #fff;
-  cursor: pointer;
-}
-
-.btn-main {
-  border-color: var(--green);
-  font-size: 16px;
   font-weight: bold;
   color: #fff;
   background: var(--green);
 }
 
-/* 画面3：下のボタンのまとまり */
+/* 画面3：道順のボタン */
 .actions {
-  display: grid;
-  gap: 8px;
-  padding: 16px;
+  padding: 16px 16px 0;
 }
 
-/* 横に並ぶボタン（隠したボタンの分は残りが広がる） */
-.btn-row {
-  display: flex;
-  gap: 8px;
-}
-
-.btn-row .btn {
-  flex: 1;
-  width: auto;
-}
-
-/* 画面5：入力フォーム */
-.form {
-  padding: 8px 16px 16px;
-}
-
-.field {
-  display: block;
-  margin-top: 12px;
-}
-
-.field-label {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 13px;
-  color: var(--sub);
-}
-
-.field select,
-.field input,
-.field textarea {
-  display: block;
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-size: 16px; /* 16px 未満だと iPhone で拡大される */
-  color: var(--text);
-  background: #fff;
-}
-
-.field textarea {
-  resize: vertical;
-}
-
-/* 画面5：評価の星 */
-.stars {
-  display: flex;
-  gap: 4px;
-}
-
-.star {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: none;
-  font-size: 30px;
-  line-height: 1;
-  color: #ccc;
-  background: none;
-  cursor: pointer;
-}
-
-.star.on {
-  color: var(--green);
-}
-
-.form-buttons {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-/* 画面5：写真を選ぶ input は隠して、包んでいる label をボタンに見せる */
-.file-input {
-  display: none;
-}
-
-/* 画面5：選んだ写真 */
-.memo-preview {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.memo-preview img {
-  display: block;
-  width: 120px;
-  height: auto;
-}
-
-/* 文字だけのボタン（写真をやめる・消す） */
-.text-btn {
-  min-height: 44px;
-  padding: 4px 0;
-  border: none;
-  font-size: 13px;
-  color: var(--sub);
-  text-decoration: underline;
-  background: none;
-  cursor: pointer;
-}
-
-/* 保存した・保存できなかったのお知らせ */
-.memo-message {
-  margin-top: 10px;
-  font-size: 14px;
-  font-weight: bold;
-  color: var(--green);
-}
-
-.memo-message.error {
-  color: var(--brown);
-}
-
-/* 画面5：これまでのメモ（右に星と消すボタン） */
-.memo-row {
-  cursor: default;
-}
-
-.memo-right {
-  flex-shrink: 0;
-  text-align: right;
-}
-
-.memo-stars {
-  font-size: 13px;
-  color: var(--green);
-  white-space: nowrap;
-}
-
-.memo-comment {
-  white-space: pre-line; /* 感想の改行をそのまま出す */
-  overflow-wrap: anywhere;
-}
-
-/* 押すと「本当に消す」になる。もう一度押すと消える */
-.text-btn.confirm {
-  font-weight: bold;
-  color: var(--brown);
-}
-
-/* 読み込み失敗のお知らせ（show が付いたときだけ見せる） */
-.load-error {
-  display: none;
-  padding: 12px 16px;
+/* 画面3：野菜の説明の下に一覧との線を引く */
+.veg-note {
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
-  font-size: 14px;
-  font-weight: bold;
-  color: var(--brown);
-}
-
-.load-error.show {
-  display: block;
 }
 
 /* 出典 */
@@ -707,6 +432,31 @@ textarea {
   padding: 16px;
   font-size: 11px;
   line-height: 1.6;
+  color: var(--sub);
+}
+
+/* 野菜の写真のクレジット一覧（県の出典のすぐ下） */
+.credit-list {
+  margin: -8px 0 0;
+  padding: 0 16px 16px;
+  list-style: none;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+/* 野菜画面の写真のすぐ下のクレジット */
+.photo-credit {
+  padding: 4px 16px 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+/* クレジットの「ライセンス」リンク */
+.credit-list a,
+.photo-credit a {
+  margin-left: 6px;
   color: var(--sub);
 }
 

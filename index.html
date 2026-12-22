@@ -16,12 +16,13 @@
   <script src="js/shop.js" defer></script>
   <script src="js/calendar.js" defer></script>
   <script src="js/map.js" defer></script>
-  <script src="js/memo.js" defer></script>
+  <script src="js/list.js" defer></script>
+  <script src="js/detail.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
 
-  <!-- 読み込みに失敗したときのお知らせ（ふだんは隠す） -->
+  <!-- 読み込みに失敗したときのお知らせ -->
   <p id="load-error" class="load-error"></p>
 
   <!-- 画面1：さがす（ホーム） -->
@@ -35,7 +36,7 @@
       </label>
     </header>
 
-    <!-- 今月が旬の野菜（検索したときは検索結果。中身は app.js で作る） -->
+    <!-- 今月が旬の野菜（検索したときは検索結果。中身は list.js で作る） -->
     <div class="block-head">
       <h2 id="season-title">今月が旬の野菜</h2>
       <span class="note">帯は1〜12月の旬</span>
@@ -43,10 +44,9 @@
     <ul id="veg-list"></ul>
     <button id="veg-more" class="more is-hidden"></button>
 
-    <!-- 近くの直売所（近い順に3件。中身は app.js で作る） -->
+    <!-- 近くのお店（近い順に3件。中身は list.js で作る） -->
     <div class="block-head">
-      <h2>近くの直売所</h2>
-      <span id="now-time" class="note"></span>
+      <h2>近くのお店</h2>
     </div>
     <ul id="near-list">
       <li class="empty-note">現在地を確認しています</li>
@@ -55,26 +55,23 @@
 
   </section>
 
-  <!-- 画面2：近くの直売所 -->
+  <!-- 画面2：近くのお店 -->
   <section id="screen-near" class="screen">
 
     <header class="page-header">
       <button class="back">＜</button>
-      <h1 class="page-title">近くの直売所</h1>
+      <h1 class="page-title">近くのお店</h1>
     </header>
 
-    <p id="near-info" class="info-line">現在地を確認しています</p>
-    <!-- 現在地が取れなかったときのお知らせ（ふだんは隠す） -->
+    <!-- 現在地が取れなかったときのお知らせ -->
     <p id="pos-message" class="pos-message"></p>
 
     <!-- 種類の絞り込み -->
     <div class="segment">
-      <button id="filter-all" class="segment-btn selected">すべて</button>
-      <button id="filter-direct" class="segment-btn">直売所</button>
-      <button id="filter-super" class="segment-btn">スーパー</button>
+      <button class="segment-btn selected">すべて</button>
+      <button class="segment-btn">直売所</button>
+      <button class="segment-btn">スーパー</button>
     </div>
-    <!-- お気に入りの店だけにする（押すたびに切り替え） -->
-    <button id="filter-fav" class="fav-toggle">お気に入りだけ表示</button>
 
     <!-- 地図（map.js で Mapbox を表示する） -->
     <div id="map" class="map"></div>
@@ -82,78 +79,51 @@
     <div class="block-head">
       <h2>近い順</h2>
     </div>
-    <!-- 近い順の一覧（app.js で作る） -->
+    <!-- 近い順の一覧（list.js で作る） -->
     <ul id="near-all-list"></ul>
 
   </section>
 
-  <!-- 画面3：直売所の紹介（中身は app.js の openShop で入れる） -->
+  <!-- 画面3：店の紹介（中身は detail.js の openShop で入れる） -->
   <section id="screen-shop" class="screen">
 
     <header class="page-header">
       <button class="back">＜</button>
-      <h1 id="shop-type" class="page-title">直売所</h1>
+      <h1 id="shop-type" class="page-title"></h1>
     </header>
-
-    <!-- 写真があるときだけ見せる -->
-    <div id="shop-photo-box" class="photo-large is-hidden">
-      <img id="shop-photo" class="photo-img" src="" alt="">
-    </div>
 
     <div class="detail-head">
       <h2 id="shop-name" class="detail-name"></h2>
-      <p id="shop-status" class="detail-sub"></p>
+      <p id="shop-distance" class="detail-sub"></p>
     </div>
 
     <!-- 店の情報の表 -->
     <dl>
-      <div class="info-row">
-        <dt>営業時間</dt>
-        <dd id="shop-hours"></dd>
-      </div>
-      <div class="info-row">
-        <dt>定休日</dt>
-        <dd id="shop-closed"></dd>
-      </div>
-      <div class="info-row">
-        <dt>住所</dt>
-        <dd id="shop-address"></dd>
-      </div>
-      <div class="info-row">
-        <dt>電話</dt>
-        <dd id="shop-tel"></dd>
-      </div>
-      <div class="info-row">
-        <dt>駐車場</dt>
-        <dd id="shop-parking"></dd>
-      </div>
+      <div class="info-row"><dt>営業時間</dt><dd id="shop-hours"></dd></div>
+      <div class="info-row"><dt>定休日</dt><dd id="shop-closed"></dd></div>
+      <div class="info-row"><dt>住所</dt><dd id="shop-address"></dd></div>
+      <div class="info-row"><dt>電話</dt><dd id="shop-tel"></dd></div>
+      <div class="info-row"><dt>駐車場</dt><dd id="shop-parking"></dd></div>
     </dl>
 
-    <div class="block-head">
-      <h2>この店で買える野菜</h2>
+    <div class="actions">
+      <a id="shop-route" class="btn-main" href="#" target="_blank">ここへの道順を見る</a>
     </div>
-    <ul id="shop-veg-list"></ul>
 
     <div class="text-block">
       <h2 class="text-head">お店の紹介</h2>
       <p id="shop-intro" class="text-body"></p>
-      <p id="shop-checked" class="small-note"></p>
     </div>
 
-    <!-- ボタン -->
-    <div class="actions">
-      <a id="shop-route" class="btn btn-main" href="#" target="_blank" rel="noopener">ここへの道順を見る</a>
-      <div class="btn-row">
-        <a id="shop-site" class="btn" href="#" target="_blank" rel="noopener">公式サイト</a>
-        <a id="shop-instagram" class="btn" href="#" target="_blank" rel="noopener">Instagram</a>
-        <button class="btn to-memo">メモを書く</button>
-      </div>
-      <button id="shop-fav" class="btn">お気に入りに追加</button>
+    <div class="text-block veg-note">
+      <h2 class="text-head">この店の野菜</h2>
+      <p id="shop-veg-note" class="text-body"></p>
     </div>
+    <ul id="shop-veg-list"></ul>
 
   </section>
 
-  <!-- 画面4：野菜の紹介（中身は app.js の openVeg で入れる） -->
+  <!-- 画面4：野菜の紹介（中身は detail.js の openVeg で入れる） -->
   <section id="screen-veg" class="screen">
 
     <header class="page-header">
@@ -161,10 +131,8 @@
       <h1 class="page-title">野菜</h1>
     </header>
 
-    <!-- 写真があるときだけ見せる -->
-    <div id="veg-photo-box" class="photo-large is-hidden">
-      <img id="veg-photo" class="photo-img" src="" alt="">
-    </div>
+    <img id="veg-photo" class="photo-large" alt="">
+    <p id="veg-photo-credit" class="photo-credit"></p>
 
     <div class="detail-head detail-head-plain">
       <h2 id="veg-name" class="detail-name"></h2>
@@ -175,7 +143,7 @@
     <div class="text-block">
       <div class="text-head-row">
         <h2 class="text-head">旬（出荷の時期）</h2>
-        <span id="veg-month-note" class="note"></span>
+        <span class="note">枠は今月</span>
       </div>
       <!-- 大きい旬カレンダー（calendar.js で描く。CSS の2倍の大きさで描いてくっきりさせる） -->
       <canvas id="veg-calendar" class="season-large" width="716" height="110"></canvas>
@@ -187,10 +155,19 @@
       <p id="veg-how" class="text-body"></p>
     </div>
 
-    <div class="block-head">
-      <h2>この野菜を買える店</h2>
+    <!-- 確認した店（あるときだけ見せる） -->
+    <div id="veg-found">
+      <div class="block-head">
+        <h2>取り扱いを確認した店</h2>
+      </div>
+      <ul id="veg-found-list"></ul>
     </div>
-    <ul id="veg-shop-list"></ul>
+
+    <div class="block-head">
+      <h2>近くの直売所</h2>
+      <span class="note">旬の時期なら置いていることが多い</span>
+    </div>
+    <ul id="veg-direct-list"></ul>
 
     <!-- 出典 -->
     <div class="source-block">
@@ -200,79 +177,15 @@
 
   </section>
 
-  <!-- 画面5：メモ（中身は memo.js で作る） -->
-  <section id="screen-memo" class="screen">
-
-    <header class="page-header">
-      <button class="back">＜</button>
-      <h1 class="page-title">メモを書く</h1>
-    </header>
-
-    <p class="info-line">メモはこのスマホの中だけに保存されます（ほかの人には見えません）</p>
-
-    <!-- 入力フォーム -->
-    <div class="form">
-      <label class="field">
-        <span class="field-label">お店</span>
-        <select id="memo-shop"></select>
-      </label>
-      <label class="field">
-        <span class="field-label">日付</span>
-        <input id="memo-date" type="date">
-      </label>
-      <label class="field">
-        <span class="field-label">買ったもの</span>
-        <input id="memo-item" type="text" placeholder="例：キウイフルーツ">
-      </label>
-      <div class="field">
-        <span class="field-label">評価</span>
-        <!-- 押した星の数が評価（1〜5） -->
-        <div class="stars">
-          <button class="star">★</button>
-          <button class="star">★</button>
-          <button class="star">★</button>
-          <button class="star">★</button>
-          <button class="star">★</button>
-        </div>
-      </div>
-      <label class="field">
-        <span class="field-label">感想</span>
-        <textarea id="memo-comment" rows="4" placeholder="味や、また買いたいかなど"></textarea>
-      </label>
-
-      <!-- 選んだ写真（縮めたもの）を見せる -->
-      <div id="memo-photo-preview" class="memo-preview is-hidden">
-        <img id="memo-photo-img" src="" alt="選んだ写真">
-        <button id="memo-photo-clear" class="text-btn">写真をやめる</button>
-      </div>
-
-      <div class="form-buttons">
-        <!-- label で input を包むと、ボタンを押したときに写真を撮る・選ぶ画面が開く -->
-        <label class="btn">
-          写真（任意）
-          <input id="memo-photo" type="file" accept="image/*" class="file-input">
-        </label>
-        <button id="memo-save" class="btn btn-main">保存する</button>
-      </div>
-      <p id="memo-message" class="memo-message"></p>
-    </div>
-
-    <div class="block-head">
-      <h2>これまでのメモ</h2>
-      <span class="note">このスマホの中だけに保存</span>
-    </div>
-    <ul id="memo-list"></ul>
-
-  </section>
-
   <!-- データの出典（CC BY の条件なので必ず表示） -->
-  <p id="credit" class="credit">出典：石川県オープンデータカタログ「県内農産物等直売所一覧」（CC BY 4.0）を加工して作成</p>
+  <p id="credit" class="credit"></p>
+  <!-- 野菜の写真のクレジット一覧（中身は list.js で作る） -->
+  <ul id="photo-credits" class="credit-list"></ul>
 
   <!-- 下のタブ -->
   <nav class="tabbar">
     <button id="tab-home" class="tab active">さがす</button>
     <button id="tab-near" class="tab">近く</button>
-    <button id="tab-memo" class="tab">メモ</button>
   </nav>
 
 </body>

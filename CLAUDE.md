@@ -5,7 +5,7 @@
 
 ## 絶対に守るルール
 - HTML / CSS / JavaScript だけで作る。React・Vue・jQuery などのフレームワークやビルドツール（npm, Vite）は使わない
-- 授業で習った書き方に合わせる：const / let、アロー関数、getElementById、addEventListener、fetch と async/await、class、Canvas、requestAnimationFrame、localStorage
+- 授業で習った書き方に合わせる：const / let、アロー関数、getElementById、addEventListener、fetch と async/await、class、Canvas、requestAnimationFrame
 - 授業で習っていない機能を使うときは、使う前に「これは授業外です」と伝えて、私の了承を取る
 - コメントはプログラムの説明だけを日本語で短く書く
 - 1回の変更は小さく。変更したら、何をどう変えたかを日本語で説明する
@@ -14,11 +14,12 @@
 ## フォルダ構成
 - index.html … 画面
 - css/style.css
-- js/app.js … 全体の流れ（読み込み・画面切り替え）
-- js/shop.js … Shop クラス（距離計算・営業中判定）
+- js/app.js … 全体の流れ（読み込み・現在地・画面切り替え）
+- js/shop.js … Shop クラス（距離計算）
+- js/list.js … 野菜と店の一覧、検索
+- js/detail.js … 店の紹介と野菜の紹介
 - js/map.js … 地図（Mapbox GL JS）
 - js/calendar.js … 旬カレンダー（Canvas）
-- js/memo.js … 自分用メモ（localStorage）
 - data/tyokubai.json … 県オープンデータを加工したもの（104件、lat が null の店は地図・近い順に出さない）
 - data/shops.json … 自分たちで取材した店（JAののいち、スーパー）
 - data/vegetables.json … 野菜（名産・旬・説明）
@@ -26,7 +27,8 @@
 
 ## データの決まり
 - tyokubai.json の credit の文字を画面下に必ず表示する（CC BY の条件）
-- 営業時間は open / close が null のとき「営業時間を確認してください」と表示し、hoursText をそのまま見せる
+- 営業時間と定休日は、判定せずに文章のまま見せる
+- sellsVeg が true の直売所には、今月が旬の野菜を出す
 - 地図は授業で習った Mapbox GL JS を使う（バージョンは授業と同じものに合わせる）
 - Mapbox のアクセストークンは js/config.js にまとめて書く。公開するときは Mapbox の管理画面でトークンに URL 制限をかける
 - 地図の右下に出る Mapbox と OpenStreetMap の表示（著作権表示）は消さない
