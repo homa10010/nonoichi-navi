@@ -95,7 +95,7 @@ const openVeg = (veg) => {
     fillShopList("veg-found-list", sortByDistance(found));
 
     // 近くの直売所
-    const direct = shops.filter((shop) => shop.type === "直売所" && !shop.hasVeg(veg.id));
+    const direct = shops.filter((shop) => shop.type === "直売所");
     fillShopList("veg-direct-list", sortByDistance(direct).slice(0, NEAR_DIRECT_COUNT));
   }
 

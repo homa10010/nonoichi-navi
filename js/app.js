@@ -14,7 +14,7 @@ const fetchJSON = async (file) => {
 
 const loadData = async () => {
   const prefData = await fetchJSON("data/tyokubai.json"); // 県のデータ
-  const ownData = await fetchJSON("data/shops.json"); // 自分たちで調べた店
+  const ownData = await fetchJSON("data/shops.json"); // 自分たちで見に行った店
   const vegData = await fetchJSON("data/vegetables.json");
 
   // 2つの店のデータをつなげて Shop クラスにし、位置が分かる店だけ残す

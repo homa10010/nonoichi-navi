@@ -21,7 +21,7 @@
 - js/map.js … 地図（Mapbox GL JS）
 - js/calendar.js … 旬カレンダー（Canvas）
 - data/tyokubai.json … 県オープンデータを加工したもの（99件。野菜を売っていない5店は除いた。lat が null の店は地図・近い順に出さない）
-- data/shops.json … 自分たちで取材した店（JAののいち、スーパー）
+- data/shops.json … 自分たちで見に行った店（業務スーパー 諸江店）
 - data/vegetables.json … 野菜（名産・旬・説明）
 - docs/ … 完成イメージの画像、メモ
 
