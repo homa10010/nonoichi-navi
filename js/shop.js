@@ -13,7 +13,6 @@ class Shop {
     this.tel = data.tel;
     this.parking = data.parking;
     this.intro = data.intro;
-    this.sellsVeg = data.sellsVeg; // true なら地元の野菜を売っている店
     this.items = data.items || []; // 確認した野菜（県のデータの店は空）
     this.checkedText = data.checkedText || ""; // 確認した時期
   }

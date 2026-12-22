@@ -20,7 +20,7 @@
 - js/detail.js … 店の紹介と野菜の紹介
 - js/map.js … 地図（Mapbox GL JS）
 - js/calendar.js … 旬カレンダー（Canvas）
-- data/tyokubai.json … 県オープンデータを加工したもの（104件、lat が null の店は地図・近い順に出さない）
+- data/tyokubai.json … 県オープンデータを加工したもの（99件。野菜を売っていない5店は除いた。lat が null の店は地図・近い順に出さない）
 - data/shops.json … 自分たちで取材した店（JAののいち、スーパー）
 - data/vegetables.json … 野菜（名産・旬・説明）
 - docs/ … 完成イメージの画像、メモ
@@ -28,7 +28,7 @@
 ## データの決まり
 - tyokubai.json の credit の文字を画面下に必ず表示する（CC BY の条件）
 - 営業時間と定休日は、判定せずに文章のまま見せる
-- sellsVeg が true の直売所には、今月が旬の野菜を出す
+- 直売所には、今月が旬の野菜を出す
 - 地図は授業で習った Mapbox GL JS を使う（バージョンは授業と同じものに合わせる）
 - Mapbox のアクセストークンは js/config.js にまとめて書く。公開するときは Mapbox の管理画面でトークンに URL 制限をかける
 - 地図の右下に出る Mapbox と OpenStreetMap の表示（著作権表示）は消さない

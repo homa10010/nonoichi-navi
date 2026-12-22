@@ -29,14 +29,12 @@ const showShopVeg = (shop) => {
     // スーパー：店で確認した野菜だけを出す
     note.textContent = `お店で確認した石川県産の野菜です（${shop.checkedText}に確認）`;
     shop.items.forEach((item) => ul.appendChild(makeItemRow(item)));
-  } else if (shop.sellsVeg) {
+  } else {
     // 直売所：今月が旬の野菜を出す
     note.textContent =
       "直売所なので、旬の地元野菜はだいたいそろいます（品ぞろえは日によって変わります）。" +
       `${getThisMonth()}月が旬の野菜は次のとおりです。`;
     getSeasonVeg().forEach((veg) => ul.appendChild(makeVegRow(veg)));
-  } else {
-    note.textContent = "野菜の品ぞろえは、お店に確認してください。";
   }
 };
 
@@ -97,7 +95,7 @@ const openVeg = (veg) => {
     fillShopList("veg-found-list", sortByDistance(found));
 
     // 近くの直売所
-    const direct = shops.filter((shop) => shop.type === "直売所" && shop.sellsVeg && !shop.hasVeg(veg.id));
+    const direct = shops.filter((shop) => shop.type === "直売所" && !shop.hasVeg(veg.id));
     fillShopList("veg-direct-list", sortByDistance(direct).slice(0, NEAR_DIRECT_COUNT));
   }
 
